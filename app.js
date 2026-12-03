@@ -194,6 +194,11 @@
     actions.push(
       `<a class="btn btn-outline" href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener">View on GitHub</a>`
     );
+    if (fiverrUrl) {
+      actions.push(
+        `<a class="btn btn-fiverr" href="${escapeHtml(fiverrUrl)}" target="_blank" rel="noopener">Order on Fiverr &nearr;</a>`
+      );
+    }
     actions.push(
       `<a class="btn btn-outline" href="#contact" id="modal-inquire-btn">Request Similar Project</a>`
     );
