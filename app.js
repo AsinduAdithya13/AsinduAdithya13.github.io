@@ -60,6 +60,16 @@
   const ghBase = ghUser ? `https://github.com/${encodeURIComponent(ghUser)}` : "https://github.com";
   $("#hero-github-btn").href = ghBase;
 
+  const fiverrUrl = (cfg.links.fiverr || "").trim();
+  const heroFiverrBtn = $("#hero-fiverr-btn");
+  if (heroFiverrBtn) {
+    if (fiverrUrl) {
+      heroFiverrBtn.href = fiverrUrl;
+    } else {
+      heroFiverrBtn.style.display = "none";
+    }
+  }
+
   // Typewriter rotating specialties
   const typeEl = $("#rotating-specialty");
   const specialties = cfg.specialties && cfg.specialties.length ? cfg.specialties : [cfg.role];
@@ -234,14 +244,15 @@
 
   // Render Contact Cards & Socials
   const contactCards = [];
-  if (cfg.links.email) {
+  if (fiverrUrl) {
+    const fiverrLabel = fiverrUrl.replace(/^https?:\/\/(www\.)?/i, "");
     contactCards.push(`
       <div class="contact-item">
         <div>
-          <small>Email</small>
-          <strong>${escapeHtml(cfg.links.email)}</strong>
+          <small>Fiverr</small>
+          <strong>${escapeHtml(fiverrLabel)}</strong>
         </div>
-        <button class="copy-btn" data-copy="${escapeHtml(cfg.links.email)}" data-label="Email">Copy</button>
+        <a class="copy-btn" href="${escapeHtml(fiverrUrl)}" target="_blank" rel="noopener">Order Now</a>
       </div>
     `);
   }
@@ -253,6 +264,17 @@
           <strong>@${escapeHtml(cfg.links.discord)}</strong>
         </div>
         <button class="copy-btn" data-copy="${escapeHtml(cfg.links.discord)}" data-label="Discord handle">Copy</button>
+      </div>
+    `);
+  }
+  if (cfg.links.email) {
+    contactCards.push(`
+      <div class="contact-item">
+        <div>
+          <small>Email</small>
+          <strong>${escapeHtml(cfg.links.email)}</strong>
+        </div>
+        <button class="copy-btn" data-copy="${escapeHtml(cfg.links.email)}" data-label="Email">Copy</button>
       </div>
     `);
   }
@@ -274,6 +296,7 @@
   });
 
   const socials = [
+    { label: "Fiverr", url: fiverrUrl },
     { label: "GitHub", url: ghBase },
     { label: "YouTube", url: cfg.links.youtube },
     { label: "TikTok", url: cfg.links.tiktok },
@@ -288,6 +311,18 @@
     .join("");
 
   // Contact Brief Builder
+  const submitBtn = $("#cf-submit-btn");
+  const hasRealEmail = Boolean(cfg.links.email && cfg.links.email.trim() && cfg.links.email !== "your.email@example.com");
+  if (submitBtn) {
+    if (hasRealEmail) {
+      submitBtn.textContent = "Open Email App";
+    } else if (fiverrUrl) {
+      submitBtn.textContent = "Copy & Order on Fiverr";
+    } else {
+      submitBtn.textContent = "Copy Project Message";
+    }
+  }
+
   function buildBriefText() {
     const sender = ($("#cf-name").value || "Client").trim();
     const type = $("#cf-type").value;
@@ -300,12 +335,16 @@
     const email = (cfg.links.email || "").trim();
     const subject = `Project Inquiry: ${$("#cf-type").value}`;
     const body = buildBriefText();
-    if (!email || email === "your.email@example.com") {
-      copyText(body, "Project message");
+    if (hasRealEmail) {
+      window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      showToast("Opening your email app...");
       return;
     }
-    window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    showToast("Opening your email app...");
+    copyText(body, "Project message");
+    if (fiverrUrl) {
+      window.open(fiverrUrl, "_blank", "noopener");
+      showToast("Message copied! Opening Fiverr...");
+    }
   });
 
   $("#copy-brief-btn").addEventListener("click", () => {

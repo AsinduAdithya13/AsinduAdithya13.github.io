@@ -243,6 +243,17 @@ textarea {
   background: var(--surface-hover);
 }
 
+.btn-fiverr {
+  background: rgba(29, 191, 115, 0.14);
+  color: #4ade80;
+  border-color: rgba(29, 191, 115, 0.4);
+}
+
+.btn-fiverr:hover {
+  background: rgba(29, 191, 115, 0.24);
+  box-shadow: 0 8px 24px rgba(29, 191, 115, 0.22);
+}
+
 /* Hero */
 .hero {
   padding-top: 72px;

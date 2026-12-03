@@ -30,8 +30,9 @@ window.PORTFOLIO_CONFIG = {
   // TIP: For safety, use an email or Discord handle instead of your personal phone number!
   links: {
     githubUsername: "AsinduAdithya13",
-    email: "your.email@example.com",        // Update with your public email
+    fiverr: "https://www.fiverr.com/asinduadithy540",
     discord: "hrfreaper",
+    email: "",                              // Optional: add public email anytime
     youtube: "",
     tiktok: "",
     instagram: ""
